@@ -1,7 +1,7 @@
 use anyhow::{bail, Context, Result};
 use serde::Serialize;
 use sha2::{Digest, Sha256};
-use std::{env, fs, path::PathBuf};
+use std::{env, fmt::Write, fs, path::PathBuf};
 
 const TARGET_BYTES: usize = 1_200;
 const OVERLAP_SENTENCES: usize = 2;
@@ -95,7 +95,10 @@ fn split_sentences(input: &str) -> Vec<String> {
 fn push_chunk(chunks: &mut Vec<Chunk>, sentences: &[String], page_number: u32) {
     let content = sentences.join(" ");
     let hash = Sha256::digest(content.as_bytes());
-    let content_hash = format!("{hash:x}");
+    let mut content_hash = String::with_capacity(hash.len() * 2);
+    for byte in hash.iter() {
+        write!(&mut content_hash, "{byte:02x}").expect("writing to a String cannot fail");
+    }
     let ordinal = chunks.len();
     let short_hash = &content_hash[..12];
     chunks.push(Chunk {
@@ -117,6 +120,16 @@ mod tests {
         assert_eq!(chunks.len(), 1);
         assert_eq!(chunks[0].page_number, 7);
         assert!(chunks[0].content.contains("Alpha evidence."));
+    }
+
+    #[test]
+    fn preserves_content_hash_and_chunk_id() {
+        let chunks = chunk_text("abc", 7);
+        assert_eq!(
+            chunks[0].content_hash,
+            "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+        );
+        assert_eq!(chunks[0].id, "page-7-chunk-0-ba7816bf8f01");
     }
 
     #[test]
