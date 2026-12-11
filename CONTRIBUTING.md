@@ -32,7 +32,7 @@ Prerequisites: Node 22+, Docker, and (optional) Python 3.12 for the guardrails.
 
 ```bash
 # 1. Install dependencies
-npm install
+npm ci
 
 # 2. Configure environment (free/local tier)
 cp .env.free.example .env
@@ -51,7 +51,7 @@ Open `http://localhost:4173`. A Nix dev shell is also available: `nix develop`.
 
 ## Checks to run before a PR
 
-These mirror CI. Please make sure they pass locally.
+These mirror CI. Run them locally and note any skipped checks in the PR.
 
 ```bash
 npm run typecheck      # TypeScript, strict mode
@@ -87,6 +87,7 @@ npm run test:integration
 
 - **TypeScript**, ESM, strict mode. Match the existing style (no semicolon
   surprises, small focused functions, explicit types at boundaries).
+- Use synthetic or explicitly redistributable fixtures for evaluation. Document the source, version, license, and any attribution when adding a dataset or model. Do not commit real documents, prompts with private data, or credentials.
 - **No new runtime dependencies** without discussion — the front end is
   intentionally dependency-free and the backend stays lean.
 - Validate all external input with **Zod**.
