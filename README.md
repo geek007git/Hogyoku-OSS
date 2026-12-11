@@ -13,9 +13,13 @@ Hogyoku is a self-hostable, multimodal RAG workspace for private document
 libraries. You give it your documents — PDFs, scans, images, Markdown, CSV,
 JSON, plain text — and it returns cited answers, then **independently verifies
 each claim against the evidence and withholds answers it can't support**. It
-performs OCR and visual extraction, runs hybrid (semantic + lexical) retrieval,
-keeps your data on your own infrastructure, and runs free and fully offline —
-scaling to managed cloud with the same code.
+performs OCR and visual extraction and runs hybrid (semantic + lexical) retrieval.
+The offline preset runs without a model provider. Cloud presets can send prompts
+and relevant document content to the configured provider. Use the offline preset
+for sensitive material, and review the provider’s data terms before enabling a
+cloud model. Do not send sensitive, confidential, or personal data to unpaid
+[Gemini API services](https://ai.google.dev/gemini-api/terms). See
+[deployment presets](docs/TIERS.md).
 
 New here? **[OVERVIEW.md](OVERVIEW.md)** explains the ideas, the tech, how it
 works end to end, and what makes it different — in one read. Evaluating whether
